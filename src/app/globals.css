@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --accent: #7c3aed; /* violet */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* Manual theme overrides should win by coming after media query */
+[data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #171717;
+  --accent: #7c3aed;
+}
+[data-theme="dark"] {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --accent: #22d3ee; /* cyan */
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, color-mix(in oklch, var(--accent), transparent 90%), transparent),
+    radial-gradient(1000px 500px at 110% 10%, color-mix(in oklch, var(--accent), transparent 92%), transparent),
+    var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 12px 16px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mobile-nav {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: color-mix(in oklch, var(--background), transparent 6%);
+  border: 1px solid color-mix(in oklch, var(--foreground), transparent 85%);
+  border-radius: 16px;
+  padding: 6px;
+  display: none;
+  gap: 6px;
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 640px) {
+  .mobile-nav { display: flex; }
+}
+
+.onboarding-bg {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(1200px 700px at 50% 0%, color-mix(in oklch, var(--accent), transparent 90%), transparent),
+    var(--background);
+}
+
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.25;
+  animation: float 16s ease-in-out infinite;
+}
+.blob1 { width: 380px; height: 380px; left: -120px; top: -100px; background: radial-gradient(circle at 30% 30%, var(--accent), transparent 60%); }
+.blob2 { width: 320px; height: 320px; right: -100px; top: 20%; background: radial-gradient(circle at 70% 40%, #22d3ee, transparent 60%); animation-delay: 2s; }
+.blob3 { width: 260px; height: 260px; left: 40%; bottom: -120px; background: radial-gradient(circle at 40% 60%, #f59e0b, transparent 60%); animation-delay: 4s; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+}
+
+/* Design utilities */
+.card {
+  border: 1px solid color-mix(in oklch, var(--foreground), transparent 85%);
+  background: color-mix(in oklch, var(--background), transparent 10%);
+  border-radius: 12px;
+  padding: 16px;
+  backdrop-filter: blur(6px);
+}
+.card:hover { box-shadow: 0 6px 20px color-mix(in oklch, var(--accent), transparent 88%); transform: translateY(-1px); transition: box-shadow .2s ease, transform .2s ease; }
+
+.glass {
+  background: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--foreground), transparent 94%),
+      transparent
+    ),
+    color-mix(in oklch, var(--background), transparent 6%);
+  border: 1px solid color-mix(in oklch, var(--foreground), transparent 85%);
+  backdrop-filter: blur(8px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid color-mix(in oklch, var(--foreground), transparent 80%);
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+  background: transparent;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary {
+  background: var(--accent);
+  color: #0b0b0b;
+  border-color: color-mix(in oklch, var(--accent), black 10%);
+}
+.btn-primary:hover { box-shadow: 0 0 0 4px color-mix(in oklch, var(--accent), transparent 85%); }
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(180deg); opacity: 0; }
+}
+
+@keyframes ring-pop {
+  0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.2); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(3); }
+}
+
+.btn-danger {
+  border-color: #ef4444;
+}
+.btn-danger:hover { background: #ef4444; color: white; }
+
+.btn-ghost {
+  background: transparent;
+}
+
+.input, .select {
+  border: 1px solid color-mix(in oklch, var(--foreground), transparent 85%);
+  background: color-mix(in oklch, var(--background), transparent 4%);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+.badge {
+  border: 1px solid color-mix(in oklch, var(--foreground), transparent 80%);
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+/* Progress bar */
+.progress { height: 10px; border-radius: 999px; background: color-mix(in oklch, var(--foreground), transparent 92%); overflow: hidden; border: 1px solid color-mix(in oklch, var(--foreground), transparent 85%); }
+.progress > .value { height: 100%; background: linear-gradient(90deg, color-mix(in oklch, var(--accent), white 10%), var(--accent)); }
