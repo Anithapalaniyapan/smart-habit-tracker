@@ -1,7 +1,5 @@
 "use client";
 
-import { ThemeMode } from "../hooks/useProfile";
-
 type Props = {
   current: string;
   onNavigate: (view: "dashboard" | "calendar" | "settings") => void;

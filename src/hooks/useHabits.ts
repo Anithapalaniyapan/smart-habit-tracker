@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Habit, todayKey, isConsecutiveDay, isSameDay } from "../types/habit";
-import { scheduleDailyOrWeekly, clearScheduled } from "../lib/notifications";
 import { loadHabits, saveHabits } from "../lib/storage";
 
 export const useHabits = () => {

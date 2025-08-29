@@ -78,7 +78,7 @@ export function HabitForm({ onAdd }: Props) {
           <label className="text-sm">Frequency</label>
           <select
             value={frequency}
-            onChange={(e) => setFrequency(e.target.value as any)}
+            onChange={(e) => setFrequency(e.target.value as ("daily" | "weekly"))}
             className="select"
           >
             <option value="daily">Daily</option>
@@ -117,7 +117,7 @@ export function HabitForm({ onAdd }: Props) {
           <input type="number" min={1} max={12} value={hour} onChange={(e) => setHour(Number(e.target.value))} className="input" style={{ width: 70 }} />
           <span>:</span>
           <input type="number" min={0} max={59} value={minute} onChange={(e) => setMinute(Number(e.target.value))} className="input" style={{ width: 80 }} />
-          <select value={ampm} onChange={(e) => setAmpm(e.target.value as any)} className="select">
+          <select value={ampm} onChange={(e) => setAmpm(e.target.value as ("AM" | "PM"))} className="select">
             <option>AM</option>
             <option>PM</option>
           </select>

@@ -33,7 +33,7 @@ export default function Home() {
     localStorage.setItem("sht::lang", lang);
   }, [lang]);
   useEffect(() => {
-    (window as any).SHT_REDUCED_MOTION = reducedMotion;
+    window.SHT_REDUCED_MOTION = reducedMotion;
   }, [reducedMotion]);
 
   const totalStreak = useMemo(() => habits.reduce((sum, h) => sum + (h.streak || 0), 0), [habits]);

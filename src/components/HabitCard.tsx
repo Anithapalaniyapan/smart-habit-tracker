@@ -69,7 +69,7 @@ export function HabitCard({ habit, onToggle, onDelete }: Props) {
           onClick={(e) => {
             onToggle(habit.id);
             const rect = (e.target as HTMLElement).getBoundingClientRect();
-            if (!(window as any).SHT_REDUCED_MOTION) {
+            if (!window.SHT_REDUCED_MOTION) {
               celebrateAt(rect.left + rect.width / 2, rect.top + rect.height / 2);
             }
           }}
